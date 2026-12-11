@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #101614;
+  --color-ink-raised: #1a2420;
+  --color-panel: #1c2822;
+  --color-line: #314038;
+  --color-fg: #e8f0ea;
+  --color-muted: #9fb2a6;
+  --color-amber: #e36414;
+  --color-amber-text: #ffb07a;
+  --color-paper: #f3efe6;
+  --color-paper-ink: #0f4c5c;
+  --color-scope: #070a08;
+  --color-danger: #e15a52;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--color-ink);
+    color: var(--color-fg);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .bench {
+    --channel-panel-width: 13.5rem;
+    --signal-panel-width: 16rem;
+    --collapsed-panel-width: 2.75rem;
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+    background: var(--color-ink);
+    color: var(--color-fg);
+  }
+  .bench-top {
+    position: relative;
+    box-sizing: border-box;
+    height: var(--bench-header-height, 6.5rem);
+    min-height: 4.5rem;
+    flex: 0 0 var(--bench-header-height, 6.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-ink);
+  }
+  .bench-top-collapsed {
+    height: var(--bench-header-height, 3.5rem);
+    min-height: 3.5rem;
+    flex-basis: var(--bench-header-height, 3.5rem);
+    overflow: hidden;
+  }
+  .bench-top-resize {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 0.5rem;
+    cursor: row-resize;
+    touch-action: none;
+    background: linear-gradient(
+      transparent 0.1875rem,
+      var(--color-line) 0.1875rem,
+      var(--color-line) 0.25rem,
+      transparent 0.25rem
+    );
+  }
+  .bench-top-resize:hover,
+  .bench-top-resize:focus-visible {
+    background: linear-gradient(
+      transparent 0.1875rem,
+      var(--color-amber) 0.1875rem,
+      var(--color-amber) 0.25rem,
+      transparent 0.25rem
+    );
+  }
+  .bench-channels,
+  .bench-signal {
+    border-top: 1px solid var(--color-line);
+  }
+  .bench-stage {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    background: var(--color-ink);
+  }
+  .bench-views {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+    background: var(--color-ink);
+  }
+  .bench-views > .bench-stage {
+    flex: 1;
+  }
+  .bench-views-split > .bench-stage + .bench-stage {
+    border-top: 1px solid var(--color-line);
+  }
+  .bench-views:fullscreen {
+    display: flex;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+    flex-direction: column;
+    overflow: auto;
+    background: var(--color-ink);
+  }
+  .bench-views:fullscreen > .bench-stage {
+    flex: 1;
+    min-height: 0;
+  }
+  .bench-views:fullscreen .plot-frame {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+  }
+  .plot-frame {
+    height: 38dvh;
+    min-height: 14rem;
+  }
+  .scroll {
+    overflow: auto;
+    min-height: 0;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  .field {
+    height: 2.75rem;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line);
+    background: var(--color-ink);
+    padding-inline: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--color-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-line);
+    background: var(--color-panel);
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-fg);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--color-ink-raised);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .btn[aria-pressed="true"] {
+    background: var(--color-amber);
+    border-color: var(--color-amber);
+    color: var(--color-ink);
+  }
+  .btn-quiet {
+    background: transparent;
+  }
+  .btn-icon {
+    width: 2.75rem;
+    padding-inline: 0;
+  }
+  .scrub {
+    width: 100%;
+    height: 2.75rem;
+    accent-color: var(--color-amber);
+    cursor: pointer;
+  }
+  .channel-scroll {
+    max-height: 16rem;
+    overflow: auto;
+  }
+  .bench .btn {
+    min-height: 2.25rem;
+    gap: 0.35rem;
+    padding-inline: 0.55rem;
+    font-size: 0.8rem;
+  }
+  .bench .btn-icon {
+    width: 2.25rem;
+    padding-inline: 0;
+  }
+  .bench .field {
+    height: 2.25rem;
+    padding-inline: 0.55rem;
+    font-size: 0.9rem;
+  }
+  .bench .scrub {
+    height: 2rem;
+  }
+  .bench-transport-row {
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  .bench-transport-row > .btn,
+  .bench-transport-row > p {
+    flex-shrink: 0;
+  }
+  .bench-control-separator {
+    width: 1px;
+    height: 1.25rem;
+    margin-inline: 0.25rem;
+    flex: 0 0 auto;
+    background: var(--color-line);
+  }
+  .bench.channels-collapsed {
+    --channel-panel-width: var(--collapsed-panel-width);
+  }
+  .bench.signal-collapsed {
+    --signal-panel-width: var(--collapsed-panel-width);
+  }
+}
+
+@media (min-width: 1100px) {
+  .bench {
+    display: grid;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    grid-template-columns: var(--channel-panel-width) minmax(0, 1fr) var(--signal-panel-width);
+    grid-template-rows: var(--bench-header-height, 6.5rem) minmax(0, 1fr);
+  }
+  .bench-top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .bench-channels {
+    grid-column: 1;
+    grid-row: 2;
+    border-top: 0;
+    border-right: 1px solid var(--color-line);
+  }
+  .bench-stage {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .bench-views {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .bench-signal {
+    grid-column: 3;
+    grid-row: 2;
+    border-top: 0;
+    border-left: 1px solid var(--color-line);
+  }
+  .plot-frame {
+    height: auto;
+    min-height: 0;
+    flex: 1;
+  }
+  .channel-scroll {
+    max-height: none;
+    flex: 1;
+  }
+  .bench-views-split > .bench-stage + .bench-stage {
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}

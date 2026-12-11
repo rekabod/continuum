@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Dependency lock (not source)
+.node_modules.lock
+
+# Build / dev caches
+.tanstack/tmp/
+.vercel/
+
+# Agent artifacts (large, regenerable)
+artifacts/browsed_files/
+artifacts/searched_images/
+
+# QA screenshots (regenerable)
+screenshots/
+
+# Platform chrome — managed by the build plugin
+public/__grok/

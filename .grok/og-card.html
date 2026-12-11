@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Continuum</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1200px;
+    height: 630px;
+    background: #101614;
+    overflow: hidden;
+  }
+  svg { display: block; }
+  .name {
+    font-family: "Liberation Sans Narrow", "Liberation Sans", sans-serif;
+    font-weight: 700;
+    font-size: 104px;
+    letter-spacing: 0.14em;
+    fill: #e7e2d6;
+  }
+  .tag {
+    font-family: "Liberation Sans", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.42em;
+    fill: #e36414;
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <filter id="soft" x="-8%" y="-40%" width="116%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" />
+    </filter>
+    <linearGradient id="bezelSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26332d" />
+      <stop offset="0.18" stop-color="#1e2a25" />
+      <stop offset="1" stop-color="#17211d" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse" x="72" y="68">
+      <path d="M48 0 H0 V48" fill="none" stroke="#e7e2d6" stroke-width="1" opacity="0.045" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#101614" />
+
+  <!-- machined pine console -->
+  <rect x="36" y="32" width="1128" height="566" rx="14" fill="url(#bezelSheen)" />
+  <rect x="36" y="32" width="1128" height="566" rx="14" fill="none" stroke="#e36414" stroke-width="1.25" opacity="0.38" />
+  <rect x="48" y="44" width="1104" height="542" rx="8" fill="none" stroke="#e7e2d6" stroke-width="1" opacity="0.08" />
+
+  <!-- screen -->
+  <rect x="64" y="60" width="1072" height="510" rx="4" fill="#101614" />
+  <rect x="64" y="60" width="1072" height="510" rx="4" fill="url(#grid)" />
+  <rect x="64" y="60" width="1072" height="510" rx="4" fill="none" stroke="#e7e2d6" stroke-width="1" opacity="0.14" />
+
+  <!-- viewfinder brackets -->
+  <g fill="none" stroke="#e36414" stroke-width="1.75" stroke-linecap="square" opacity="0.9">
+    <path d="M80 76 H104 M80 76 V100" />
+    <path d="M1120 76 H1096 M1120 76 V100" />
+    <path d="M80 554 H104 M80 554 V530" />
+    <path d="M1120 554 H1096 M1120 554 V530" />
+  </g>
+
+  <!-- channel baselines -->
+  <g stroke="#e7e2d6" stroke-width="1" opacity="0.09">
+    <path d="M88 132 H1112" />
+    <path d="M88 204 H1112" />
+    <path d="M88 446 H1112" />
+    <path d="M88 522 H1112" />
+  </g>
+
+  <!-- copper neural traces: sharp polyline spikes -->
+  <g fill="none" stroke="#e36414" stroke-linejoin="miter" stroke-linecap="butt">
+    <g opacity="0.42" filter="url(#soft)" stroke-width="7">
+      <path d="M88 132 H168 L182 132 L194 74 L206 154 L218 132 H318 L330 132 L342 98 L354 146 L366 132 H508 L522 132 L536 58 L548 168 L562 132 H742 L756 132 L768 104 L780 132 H918 L932 132 L948 80 L960 150 L974 132 H1112" />
+      <path d="M88 204 H128 L140 204 L150 168 L160 222 L172 186 L184 204 H248 L260 204 L270 146 L282 226 L294 172 L306 204 H430 L442 204 L452 176 L462 214 L474 160 L486 204 H620 L634 204 L646 128 L658 214 L670 204 H820 L832 204 L844 178 L856 204 H980 L992 204 L1006 156 L1018 218 L1032 204 H1112" />
+      <path d="M88 446 H150 L162 446 L174 408 L186 468 L198 446 H290 L302 446 L314 422 L326 458 L338 446 H470 L484 446 L498 400 L510 478 L524 446 H690 L702 446 L714 424 L726 446 H860 L874 446 L888 406 L900 470 L914 446 H1040 L1052 446 L1064 420 L1076 446 H1112" />
+      <path d="M88 522 H140 L152 522 L164 486 L176 540 L188 506 L200 522 H300 L312 522 L324 468 L336 546 L350 522 H480 L494 522 L506 500 L518 522 H640 L654 522 L668 458 L680 552 L694 522 H840 L854 522 L866 496 L878 522 H990 L1004 522 L1018 478 L1030 538 L1044 522 H1112" />
+    </g>
+    <g stroke-width="2.35">
+      <path d="M88 132 H168 L182 132 L194 74 L206 154 L218 132 H318 L330 132 L342 98 L354 146 L366 132 H508 L522 132 L536 58 L548 168 L562 132 H742 L756 132 L768 104 L780 132 H918 L932 132 L948 80 L960 150 L974 132 H1112" />
+      <path d="M88 204 H128 L140 204 L150 168 L160 222 L172 186 L184 204 H248 L260 204 L270 146 L282 226 L294 172 L306 204 H430 L442 204 L452 176 L462 214 L474 160 L486 204 H620 L634 204 L646 128 L658 214 L670 204 H820 L832 204 L844 178 L856 204 H980 L992 204 L1006 156 L1018 218 L1032 204 H1112" />
+      <path d="M88 446 H150 L162 446 L174 408 L186 468 L198 446 H290 L302 446 L314 422 L326 458 L338 446 H470 L484 446 L498 400 L510 478 L524 446 H690 L702 446 L714 424 L726 446 H860 L874 446 L888 406 L900 470 L914 446 H1040 L1052 446 L1064 420 L1076 446 H1112" />
+      <path d="M88 522 H140 L152 522 L164 486 L176 540 L188 506 L200 522 H300 L312 522 L324 468 L336 546 L350 522 H480 L494 522 L506 500 L518 522 H640 L654 522 L668 458 L680 552 L694 522 H840 L854 522 L866 496 L878 522 H990 L1004 522 L1018 478 L1030 538 L1044 522 H1112" />
+    </g>
+  </g>
+
+  <!-- engraved rules framing the lockup; screen color, so no plate -->
+  <g fill="#e36414" opacity="0.8">
+    <rect x="390" y="258" width="420" height="1.5" />
+    <rect x="390" y="408" width="420" height="1.5" />
+  </g>
+
+  <text class="name" x="608" y="348" text-anchor="middle">CONTINUUM</text>
+  <text class="tag" x="616" y="388" text-anchor="middle">NEURAL TRACES</text>
+</svg>
+</body>
+</html>
